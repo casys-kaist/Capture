@@ -1,0 +1,13 @@
+python run-sharegpt.py \
+    --model opt-6.7b \
+    --seed 0 \
+    --num-prompts 1 \
+    --max-tokens 1 \
+    --flag-validation \
+    --flag-tensor-save \
+    --enable-capture \
+    --flag-overlap \
+    --flag-all-weight-on-host \
+    --flag-info \
+    --kvc-ratio 1.0 \
+    --max-num-micro-batches 8

@@ -1,0 +1,1 @@
+python run-sharegpt.py --model opt-6.7b --seed 0 --num-prompts 1 --max-tokens 1 --flag-validation --flag-tensor-save

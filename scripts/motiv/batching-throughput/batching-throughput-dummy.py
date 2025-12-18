@@ -1,0 +1,132 @@
+import os
+import sys
+
+
+def set_module_root_dir(cnt_up: int):
+    # Specify how many levels up from current source code to set as root directory.
+    # For example: /home/memorial/PRsim/src/sandbox/spm-potential/main.py
+    # To add PRsim/src as root dir in main.py
+    # Call set_module_root_dir(2).
+    path = os.path.abspath(os.path.dirname(__file__))
+    for i in range(cnt_up):
+        path = os.path.dirname(path)
+    sys.path.append(path)
+
+
+set_module_root_dir(2)
+
+from capture_runner import *
+
+# Initialize all flags to False
+enable_capture = False
+flag_profile = False
+flag_turn_on_icache = False
+flag_async_load_merging: bool = False
+flag_overlap = False
+flag_all_weight_on_host = False
+flag_init_weight_on_gpu = False
+flag_info = False
+flag_no_gpu_cache = False
+flag_print_prompt = False
+flag_print_output = False
+flag_validation = False
+flag_tensor_save = False
+
+num_host_kv_blocks = 0
+num_host_act_blocks = 0
+max_batch_size = None
+max_num_recompute_tokens = None
+
+max_num_load_act_tokens = 0
+max_num_load_kv_tokens = 0
+max_num_store_act_tokens = 0
+max_num_store_kv_tokens = 0
+
+prompt_len = 0  # No meaning in gen_mode="variable"
+gen_len: int = 0  # No meaning in gen_mode="variable"
+
+####################################
+####################################
+
+model: str = "opt-30b"
+# dataset: str = "dummy"
+dataset: str = "sharegpt"
+gen_mode: str = "fixed"
+
+prompt_len = 512
+gen_len = 4
+
+
+num_prompts: int = 128
+seed = 0
+gpu_memory_utilization: float = 0.8
+kvc_ratio: float = 0.0
+
+max_num_micro_batches = 50
+max_batch_size = 128
+# max_num_recompute_tokens = 4096
+
+max_num_store_act_tokens = 8192  # prefill
+max_num_store_kv_tokens = 8192
+max_num_load_act_tokens = 8192  # rt
+max_num_load_kv_tokens = 8192
+
+num_host_kv_blocks = 2048
+num_host_act_blocks = 2048
+
+max_num_requests = 256
+max_num_mb_requests = 256
+
+enable_capture: bool = True
+flag_profile = True
+flag_turn_on_icache = True
+flag_async_load_merging: bool = True
+flag_overlap = True
+flag_all_weight_on_host = True
+flag_init_weight_on_gpu = False
+
+flag_info = True
+flag_no_gpu_cache = False
+
+# flag_print_prompt = True
+flag_print_output = True
+
+# flag_validation = True
+# flag_tensor_save = True
+
+
+if __name__ == "__main__":
+    run_capture(
+        model=model,
+        dataset=dataset,
+        gen_mode=gen_mode,
+        num_prompts=num_prompts,
+        prompt_len=prompt_len,  # No meaning in gen_mode="variable"
+        gen_len=gen_len,  # No meaning in gen_mode="variable"
+        seed=seed,
+        enable_capture=enable_capture,
+        flag_turn_on_icache=flag_turn_on_icache,
+        flag_async_load_merging=flag_async_load_merging,
+        kvc_ratio=kvc_ratio,
+        gpu_memory_utilization=gpu_memory_utilization,
+        max_batch_size=max_batch_size,
+        max_num_micro_batches=max_num_micro_batches,
+        max_num_recompute_tokens=max_num_recompute_tokens,
+        max_num_store_act_tokens=max_num_store_act_tokens,
+        max_num_store_kv_tokens=max_num_store_kv_tokens,
+        max_num_load_act_tokens=max_num_load_act_tokens,
+        max_num_load_kv_tokens=max_num_load_kv_tokens,
+        num_host_kv_blocks=num_host_kv_blocks,
+        num_host_act_blocks=num_host_act_blocks,
+        max_num_requests=max_num_requests,
+        max_num_mb_requests=max_num_mb_requests,
+        flag_profile=flag_profile,
+        flag_info=flag_info,
+        flag_tensor_save=flag_tensor_save,
+        flag_validation=flag_validation,
+        flag_overlap=flag_overlap,
+        flag_all_weight_on_host=flag_all_weight_on_host,
+        flag_no_gpu_cache=flag_no_gpu_cache,
+        flag_print_prompt=flag_print_prompt,
+        flag_print_output=flag_print_output,
+    )

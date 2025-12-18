@@ -1,0 +1,11 @@
+python run_sharegpt.py \
+    --model opt-6.7b \
+	--gpu-memory-utilization 0.8 \
+    --seed 0 \
+	--max-num-batched-tokens 8192 \
+    --num-prompts 6 \
+    --max-tokens 16 \
+    --flag-validation \
+    --flag-tensor-save \
+    --flag-print-prompt \
+    --flag-print-output
